@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Realistic Blooming Rose Apology</title>
+<style>
+body {
+    margin: 0;
+    background: #0b1020;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #e6eef8;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+/* Rose */
+.rose {
+    width: 220px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 1s ease;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Show & Glow */
+.rose.show {
+    opacity: 1;
+    transform: scale(1);
+}
+.rose.glow {
+    filter: drop-shadow(0 0 20px rgba(255,80,160,0.8))
+            drop-shadow(0 0 35px rgba(255,120,180,0.6))
+            drop-shadow(0 0 50px rgba(255,150,200,0.4));
+    animation: pulseGlow 2s infinite alternate;
+}
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 15px rgba(255,80,160,0.8)) 
+                   drop-shadow(0 0 25px rgba(255,120,180,0.6)); }
+    100% { filter: drop-shadow(0 0 25px rgba(255,80,160,0.8)) 
+                    drop-shadow(0 0 50px rgba(255,120,180,0.6)); }
+}
+
+/* Petal breathing animation */
+@keyframes petalBreath {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.02) rotate(1deg); }
+}
+
+/* Message */
+#messageBox {
+    opacity: 0;
+    transition: opacity 1s ease;
+    white-space: pre-wrap;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+#caret {
+    display: inline-block;
+    width: 8px;
+    height: 20px;
+    background: white;
+    margin-left: 4px;
+    animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Glowing floating flowers */
+.glowFlower {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,220,1), rgba(255,80,150,0.4), transparent);
+    opacity: 1;
+    pointer-events: none;
+    transition: transform 2.5s linear, opacity 2.5s linear;
+}
+</style>
+</head>
+<body>
+<div class="container" id="container">
+
+<!-- Realistic Rose with Layers -->
+<svg class="rose" id="rose" viewBox="0 0 200 200">
+    <defs>
+        <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff9db5"/>
+            <stop offset="50%" stop-color="#ff5a7d"/>
+            <stop offset="100%" stop-color="#ff2a55"/>
+        </radialGradient>
+        <radialGradient id="leafGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6cf26c"/>
+            <stop offset="100%" stop-color="#2c7a2c"/>
+        </radialGradient>
+    </defs>
+
+    <!-- Stem -->
+    <path d="M100,180 C98,150 102,150 100,120" 
+          stroke="#2c7a2c" stroke-width="6" stroke-linecap="round"/>
+    <path d="M100,180 C96,155 104,155 100,120" 
+          stroke="#3fb33f" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Leaves -->
+    <path d="M100,140 C85,135 75,150 90,155" fill="url(#leafGrad)"/>
+    <path d="M100,145 C115,140 125,155 110,160" fill="url(#leafGrad)"/>
+
+    <!-- Layered realistic rose petals -->
+    <g class="petals" style="transform-origin:100px 100px; animation: petalBreath 4s ease-in-out infinite;">
+        <path d="M100,100 C102,92 108,88 115,90 C120,92 123,98 120,105 C118,110 110,115 100,110 Z" fill="url(#petalGrad)"/>
+        <path d="M100,100 C95,92 90,88 85,90 C80,92 77,98 80,105 C82,110 90,115 100,110 Z" fill="url(#petalGrad)"/>
+        <path d="M100,100 C105,95 110,92 112,97 C115,102 110,108 105,105 Z" fill="url(#petalGrad)"/>
+        <path d="M100,100 C95,95 90,92 88,97 C85,102 90,108 95,105 Z" fill="url(#petalGrad)"/>
+        <path d="M100,100 C101,97 102,95 104,96 C106,97 105,100 103,101 Z" fill="url(#petalGrad)"/>
+    </g>
+</svg>
+
+<!-- Message -->
+<div id="messageBox">
+    <span id="typed"></span><span id="caret"></span>
+</div>
+
+</div>
+
+<script>
+const rose = document.getElementById("rose");
+const messageBox = document.getElementById("messageBox");
+const typed = document.getElementById("typed");
+const caret = document.getElementById("caret");
+const container = document.getElementById("container");
+
+const text = 
+`Hello lang, I am truly sorry for my actions and my childish behavior that hurt you so much. I own this failure completely. My actions have been driven by a lack of empathy, and I deeply regret that I failed to give you the basic kindness and consideration you should have always received from me.
+
+I can only imagine how draining it must be to hear me apologize again. You've been forced to deal with the fallout of my mistakes so many times, and your anger and need for space are completely justified. Please understand I'm not writing to get a response or forgiveness. I'm writing because I finally recognize that I’ve used up all the trust you extended, and I want you to know that I fully grasp how serious that betrayal is.
+
+Moving forward, I understand that only consistent action matters not my words. I am absolutely committed to changing these detrimental habits and figuring out the point of why I keep letting you down. I am pouring my energy into becoming a more reliable and grown-up person, and my future conduct will be the ultimate way to measure the sincerity of this apology.
+
+Please take a good care of yourself lang, I love you.🫶🏻`;
+
+let index = 0;
+
+function typeWriter() {
+    if (index < text.length) {
+        typed.textContent = text.slice(0, index++);
+        spawnGlow();
+        setTimeout(typeWriter, 20 + Math.random() * 40);
+    } else {
+        caret.style.display = "none";
+    }
+}
+
+function spawnGlow() {
+    const flower = document.createElement("div");
+    flower.className = "glowFlower";
+
+    flower.style.left = (Math.random() * 80 + 10) + "%";
+    flower.style.top = (Math.random() * 30 + 50) + "%";
+
+    container.appendChild(flower);
+
+    setTimeout(() => {
+        flower.style.transform = "translateY(-60px) scale(1.8)";
+        flower.style.opacity = "0";
+    }, 20);
+
+    setTimeout(() => flower.remove(), 2600);
+}
+
+window.onload = () => {
+    setTimeout(() => { rose.classList.add("show"); }, 300);
+    setTimeout(() => { rose.classList.add("glow"); }, 1300);
+    setTimeout(() => { messageBox.style.opacity = 1; typeWriter(); }, 2000);
+};
+</script>
+</body>
+</html>
